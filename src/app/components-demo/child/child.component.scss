@@ -1,0 +1,41 @@
+.child-component {
+  background: white;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  
+  h4 {
+    color: #764ba2;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+  
+  button {
+    background: #764ba2;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    
+    &:hover {
+      background: #667eea;
+    }
+  }
+  
+  .items-list {
+    margin-top: 1rem;
+    
+    .item-btn {
+      background: #28a745;
+      
+      &:hover {
+        background: #218838;
+      }
+    }
+  }
+}
+

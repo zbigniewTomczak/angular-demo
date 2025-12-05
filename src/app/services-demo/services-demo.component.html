@@ -1,0 +1,80 @@
+<div class="demo-section">
+  <h2>Services & Dependency Injection Demo</h2>
+  
+  <div class="explanation">
+    <h3>What are Services?</h3>
+    <p>Services are classes that contain reusable business logic, data, and functionality that can be shared across components.</p>
+    <ul>
+      <li><strong>Singleton</strong> - One instance shared across the app (when providedIn: 'root')</li>
+      <li><strong>Dependency Injection</strong> - Angular injects services into components</li>
+      <li><strong>Separation of Concerns</strong> - Keeps components focused on presentation</li>
+    </ul>
+  </div>
+
+  <div class="demo-box">
+    <h3>Counter Service Example</h3>
+    <p>Current count: <strong>{{ count() }}</strong></p>
+    <p>Service message: <code>{{ dataService.getMessage() }}</code></p>
+    <div class="button-group">
+      <button (click)="increment()">Increment</button>
+      <button (click)="decrement()">Decrement</button>
+    </div>
+    <p class="note">This counter is shared across all components using the service</p>
+  </div>
+
+  <div class="demo-box">
+    <h3>User Management Service</h3>
+    <div class="users-list">
+      @if (users().length > 0) {
+        @for (user of users(); track user.id) {
+          <div class="user-item">
+            <span><strong>{{ user.name }}</strong> - {{ user.email }}</span>
+            <button (click)="removeUser(user.id)" class="delete-btn">Delete</button>
+          </div>
+        }
+      } @else {
+        <p>No users available</p>
+      }
+    </div>
+    
+    <div class="add-user-form">
+      <h4>Add New User</h4>
+      <input 
+        type="text" 
+        placeholder="Name" 
+        [(ngModel)]="newUser.name"
+        class="input-field">
+      <input 
+        type="email" 
+        placeholder="Email" 
+        [(ngModel)]="newUser.email"
+        class="input-field">
+      <button (click)="addUser()" class="add-btn">Add User</button>
+    </div>
+  </div>
+
+  <div class="code-example">
+    <h3>Code Example</h3>
+    <pre><code>// Service
+@Injectable(&#123; providedIn: 'root' &#125;)
+export class DataService &#123;
+  private counter = signal(0);
+  readonly count = this.counter.asReadonly();
+  
+  increment() &#123;
+    this.counter.update(v => v + 1);
+  &#125;
+&#125;
+
+// Component
+export class MyComponent &#123;
+  private dataService = inject(DataService);
+  count = this.dataService.count;
+  
+  increment() &#123;
+    this.dataService.increment();
+  &#125;
+&#125;</code></pre>
+  </div>
+</div>
+

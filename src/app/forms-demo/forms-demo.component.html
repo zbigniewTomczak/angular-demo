@@ -1,0 +1,147 @@
+<div class="demo-section">
+  <h2>Forms Demo</h2>
+  
+  <div class="explanation">
+    <h3>Angular Forms</h3>
+    <p>Angular provides two approaches to forms:</p>
+    <ul>
+      <li><strong>Template-Driven Forms</strong> - Forms defined in the template with directives</li>
+      <li><strong>Reactive Forms</strong> - Forms defined programmatically with FormBuilder</li>
+    </ul>
+  </div>
+
+  <div class="forms-container">
+    <div class="form-box">
+      <h3>Template-Driven Form</h3>
+      <form #templateForm="ngForm" (ngSubmit)="onSubmitTemplateForm()">
+        <div class="form-group">
+          <label>Name:</label>
+          <input 
+            type="text" 
+            name="name" 
+            [(ngModel)]="templateFormData.name"
+            required
+            class="form-control">
+        </div>
+        
+        <div class="form-group">
+          <label>Email:</label>
+          <input 
+            type="email" 
+            name="email" 
+            [(ngModel)]="templateFormData.email"
+            required
+            email
+            class="form-control">
+        </div>
+        
+        <div class="form-group">
+          <label>Age:</label>
+          <input 
+            type="number" 
+            name="age" 
+            [(ngModel)]="templateFormData.age"
+            required
+            min="18"
+            class="form-control">
+        </div>
+        
+        <button 
+          type="submit" 
+          [disabled]="!templateForm.valid"
+          class="submit-btn">
+          Submit Template Form
+        </button>
+      </form>
+      
+      <div class="form-data">
+        <h4>Form Data:</h4>
+        <pre>{{ templateFormData | json }}</pre>
+      </div>
+    </div>
+
+    <div class="form-box">
+      <h3>Reactive Form</h3>
+      <form [formGroup]="reactiveForm" (ngSubmit)="onSubmitReactiveForm()">
+        <div class="form-group">
+          <label>Name:</label>
+          <input 
+            type="text" 
+            formControlName="name"
+            class="form-control"
+            [class.error]="formControls['name'].invalid && formControls['name'].touched">
+          @if (formControls['name'].invalid && formControls['name'].touched) {
+            <small class="error-text">Name must be at least 3 characters</small>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label>Email:</label>
+          <input 
+            type="email" 
+            formControlName="email"
+            class="form-control"
+            [class.error]="formControls['email'].invalid && formControls['email'].touched">
+          @if (formControls['email'].invalid && formControls['email'].touched) {
+            <small class="error-text">Valid email required</small>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label>Age:</label>
+          <input 
+            type="number" 
+            formControlName="age"
+            class="form-control"
+            [class.error]="formControls['age'].invalid && formControls['age'].touched">
+          @if (formControls['age'].invalid && formControls['age'].touched) {
+            <small class="error-text">Must be 18 or older</small>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label>Country:</label>
+          <select formControlName="country" class="form-control">
+            <option value="">Select a country</option>
+            <option value="usa">USA</option>
+            <option value="uk">UK</option>
+            <option value="canada">Canada</option>
+          </select>
+        </div>
+        
+        <button 
+          type="submit" 
+          [disabled]="!reactiveForm.valid"
+          class="submit-btn">
+          Submit Reactive Form
+        </button>
+      </form>
+      
+      @if (submittedData()) {
+        <div class="form-data">
+          <h4>Submitted Data:</h4>
+          <pre>{{ submittedData() | json }}</pre>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="code-example">
+    <h3>Code Example</h3>
+    <pre><code>// Template-Driven
+&lt;form #form="ngForm" (ngSubmit)="onSubmit()"&gt;
+  &lt;input name="name" [(ngModel)]="name" required&gt;
+&lt;/form&gt;
+
+// Reactive
+reactiveForm = this.fb.group(&#123;
+  name: ['', [Validators.required, Validators.minLength(3)]],
+  email: ['', [Validators.required, Validators.email]]
+&#125;);
+
+&lt;form [formGroup]="reactiveForm"&gt;
+  &lt;input formControlName="name"&gt;
+&lt;/form&gt;</code></pre>
+  </div>
+</div>
+

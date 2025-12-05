@@ -1,0 +1,29 @@
+.logs-container {
+  margin-top: 1.5rem;
+  
+  h4 {
+    color: #667eea;
+    margin-bottom: 1rem;
+  }
+  
+  .logs {
+    max-height: 300px;
+    overflow-y: auto;
+    background: #2d2d2d;
+    padding: 1rem;
+    border-radius: 4px;
+    
+    .log-item {
+      color: #f8f8f2;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid #444;
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+

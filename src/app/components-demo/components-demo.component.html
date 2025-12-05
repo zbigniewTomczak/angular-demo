@@ -1,0 +1,71 @@
+<div class="demo-section">
+  <h2>Components Demo</h2>
+  
+  <div class="explanation">
+    <h3>What are Components?</h3>
+    <p>Components are the building blocks of Angular applications. They consist of:</p>
+    <ul>
+      <li><strong>TypeScript Class</strong> - Contains component logic and data</li>
+      <li><strong>HTML Template</strong> - Defines the component's view</li>
+      <li><strong>CSS/SCSS Styles</strong> - Component-specific styling</li>
+    </ul>
+  </div>
+
+  <div class="demo-box">
+    <h3>@Input - Passing Data to Child</h3>
+    <p>Parent message: <code>{{ parentMessage() }}</code></p>
+    <button (click)="updateMessage()">Update Message</button>
+    
+    <app-child 
+      [message]="parentMessage()" 
+      [counter]="counter()"
+      (messageEvent)="onChildMessage($event)"
+      (itemSelected)="onItemSelected($event)">
+    </app-child>
+  </div>
+
+  <div class="demo-box">
+    <h3>@Output - Receiving Data from Child</h3>
+    @if (receivedMessage()) {
+      <p class="success">Received from child: <strong>{{ receivedMessage() }}</strong></p>
+    } @else {
+      <p>No message received yet. Click the button in the child component above.</p>
+    }
+    
+    @if (selectedItem) {
+      <p class="success">Selected item: <strong>{{ selectedItem }}</strong></p>
+    }
+  </div>
+
+  <div class="demo-box">
+    <h3>Component Communication</h3>
+    <p>Counter value: <strong>{{ counter() }}</strong></p>
+    <button (click)="incrementCounter()">Increment Counter</button>
+    <p class="note">The counter is passed to the child component via @Input</p>
+  </div>
+
+  <div class="code-example">
+    <h3>Code Example</h3>
+    <pre><code>// Parent Component
+@Component(&#123;&#125;)
+export class ParentComponent &#123;
+  message = signal('Hello from Parent');
+  
+  onChildMessage(msg: string) &#123;
+    console.log(msg);
+  &#125;
+&#125;
+
+// Child Component
+@Component(&#123;&#125;)
+export class ChildComponent &#123;
+  @Input() message: string = '';
+  @Output() messageEvent = new EventEmitter&lt;string&gt;();
+  
+  sendMessage() &#123;
+    this.messageEvent.emit('Hello from Child!');
+  &#125;
+&#125;</code></pre>
+  </div>
+</div>
+

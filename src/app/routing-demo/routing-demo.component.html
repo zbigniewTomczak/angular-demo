@@ -1,0 +1,60 @@
+<div class="demo-section">
+  <h2>Routing Demo</h2>
+  
+  <div class="explanation">
+    <h3>What is Angular Routing?</h3>
+    <p>Angular Router enables navigation between views based on URL changes. It supports:</p>
+    <ul>
+      <li><strong>Route Configuration</strong> - Define routes and their components</li>
+      <li><strong>Route Parameters</strong> - Pass data via URL parameters</li>
+      <li><strong>Query Parameters</strong> - Optional parameters in the URL</li>
+      <li><strong>Lazy Loading</strong> - Load modules/components on demand</li>
+      <li><strong>Route Guards</strong> - Control access to routes</li>
+    </ul>
+  </div>
+
+  <div class="demo-box">
+    <h3>Navigation Methods</h3>
+    <div class="button-group">
+      <button (click)="navigateToHome()">Navigate to Home</button>
+      <button (click)="navigateWithParams()">Navigate with Params</button>
+      <button (click)="navigateWithQueryParams()">Navigate with Query Params</button>
+    </div>
+  </div>
+
+  <div class="demo-box">
+    <h3>RouterLink Directive</h3>
+    <p>Use <code>routerLink</code> directive for declarative navigation:</p>
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active">Home</a>
+      <a routerLink="/components" routerLinkActive="active">Components</a>
+      <a routerLink="/services" routerLinkActive="active">Services</a>
+      <a routerLink="/forms" routerLinkActive="active">Forms</a>
+    </div>
+    <p class="note">routerLinkActive adds 'active' class to the active link</p>
+  </div>
+
+  <div class="code-example">
+    <h3>Code Example</h3>
+    <pre><code>// Route Configuration
+export const routes: Routes = [
+  &#123; path: '', component: HomeComponent &#125;,
+  &#123; path: 'user/:id', component: UserComponent &#125;,
+  &#123; 
+    path: 'admin', 
+    loadComponent: () => import('./admin.component')
+  &#125;
+];
+
+// Programmatic Navigation
+constructor(private router: Router) &#123;&#125;
+
+navigate() &#123;
+  this.router.navigate(['/user', '123']);
+&#125;
+
+// Template Navigation
+&lt;a routerLink="/user/123"&gt;User 123&lt;/a&gt;</code></pre>
+  </div>
+</div>
+
