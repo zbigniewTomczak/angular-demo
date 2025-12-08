@@ -15,10 +15,10 @@ export class ChildComponent {
   @Output() messageEvent = new EventEmitter<string>();
   @Output() itemSelected = new EventEmitter<string>();
 
-  items = ['Apple', 'Banana', 'Cherry'];
+  items = ['Jabłko', 'Banan', 'Wiśnia'];
 
   sendMessage() {
-    this.messageEvent.emit(`Child says: Counter is ${this.counter}`);
+    this.messageEvent.emit(`Dziecko mówi: Licznik wynosi ${this.counter}`);
   }
 
   selectItem(item: string) {

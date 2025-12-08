@@ -1,21 +1,21 @@
 <div class="demo-section">
-  <h2>Forms Demo</h2>
+  <h2>Demo formularzy</h2>
   
   <div class="explanation">
-    <h3>Angular Forms</h3>
-    <p>Angular provides two approaches to forms:</p>
+    <h3>Formularze w Angularze</h3>
+    <p>Angular oferuje dwa podejścia do formularzy:</p>
     <ul>
-      <li><strong>Template-Driven Forms</strong> - Forms defined in the template with directives</li>
-      <li><strong>Reactive Forms</strong> - Forms defined programmatically with FormBuilder</li>
+      <li><strong>Formularze oparte na szablonach</strong> - Formularze definiowane w szablonie z dyrektywami</li>
+      <li><strong>Reaktywne formularze</strong> - Formularze definiowane programowo za pomocą FormBuilder</li>
     </ul>
   </div>
 
   <div class="forms-container">
     <div class="form-box">
-      <h3>Template-Driven Form</h3>
+      <h3>Formularz oparty na szablonach</h3>
       <form #templateForm="ngForm" (ngSubmit)="onSubmitTemplateForm()">
         <div class="form-group">
-          <label>Name:</label>
+          <label>Nazwa:</label>
           <input 
             type="text" 
             name="name" 
@@ -36,7 +36,7 @@
         </div>
         
         <div class="form-group">
-          <label>Age:</label>
+          <label>Wiek:</label>
           <input 
             type="number" 
             name="age" 
@@ -50,28 +50,28 @@
           type="submit" 
           [disabled]="!templateForm.valid"
           class="submit-btn">
-          Submit Template Form
+          Wyślij formularz oparty na szablonach
         </button>
       </form>
       
       <div class="form-data">
-        <h4>Form Data:</h4>
+        <h4>Dane formularza:</h4>
         <pre>{{ templateFormData | json }}</pre>
       </div>
     </div>
 
     <div class="form-box">
-      <h3>Reactive Form</h3>
+      <h3>Formularz reaktywny</h3>
       <form [formGroup]="reactiveForm" (ngSubmit)="onSubmitReactiveForm()">
         <div class="form-group">
-          <label>Name:</label>
+          <label>Nazwa:</label>
           <input 
             type="text" 
             formControlName="name"
             class="form-control"
             [class.error]="formControls['name'].invalid && formControls['name'].touched">
           @if (formControls['name'].invalid && formControls['name'].touched) {
-            <small class="error-text">Name must be at least 3 characters</small>
+            <small class="error-text">Nazwa musi mieć co najmniej 3 znaki</small>
           }
         </div>
         
@@ -83,29 +83,29 @@
             class="form-control"
             [class.error]="formControls['email'].invalid && formControls['email'].touched">
           @if (formControls['email'].invalid && formControls['email'].touched) {
-            <small class="error-text">Valid email required</small>
+            <small class="error-text">Wymagany poprawny adres email</small>
           }
         </div>
         
         <div class="form-group">
-          <label>Age:</label>
+          <label>Wiek:</label>
           <input 
             type="number" 
             formControlName="age"
             class="form-control"
             [class.error]="formControls['age'].invalid && formControls['age'].touched">
           @if (formControls['age'].invalid && formControls['age'].touched) {
-            <small class="error-text">Must be 18 or older</small>
+            <small class="error-text">Wymagany wiek 18 lub więcej</small>
           }
         </div>
         
         <div class="form-group">
-          <label>Country:</label>
+          <label>Kraj:</label>
           <select formControlName="country" class="form-control">
-            <option value="">Select a country</option>
+            <option value="">Wybierz kraj</option>
             <option value="usa">USA</option>
-            <option value="uk">UK</option>
-            <option value="canada">Canada</option>
+            <option value="pl">Polska</option>
+            <option value="canada">Kanada</option>
           </select>
         </div>
         
@@ -113,13 +113,13 @@
           type="submit" 
           [disabled]="!reactiveForm.valid"
           class="submit-btn">
-          Submit Reactive Form
+          Wyślij formularz reaktywny
         </button>
       </form>
       
       @if (submittedData()) {
         <div class="form-data">
-          <h4>Submitted Data:</h4>
+          <h4>Przesłane dane:</h4>
           <pre>{{ submittedData() | json }}</pre>
         </div>
       }
@@ -127,13 +127,13 @@
   </div>
 
   <div class="code-example">
-    <h3>Code Example</h3>
-    <pre><code>// Template-Driven
+    <h3>Przykład kodu</h3>
+    <pre><code>// Formularz oparte na szablonach
 &lt;form #form="ngForm" (ngSubmit)="onSubmit()"&gt;
   &lt;input name="name" [(ngModel)]="name" required&gt;
 &lt;/form&gt;
 
-// Reactive
+// Formularz reaktywny
 reactiveForm = this.fb.group(&#123;
   name: ['', [Validators.required, Validators.minLength(3)]],
   email: ['', [Validators.required, Validators.email]]

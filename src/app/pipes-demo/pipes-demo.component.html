@@ -1,66 +1,66 @@
 <div class="demo-section">
-  <h2>Pipes Demo</h2>
+  <h2>Demo Strumieni</h2>
   
   <div class="explanation">
-    <h3>What are Pipes?</h3>
-    <p>Pipes transform data in templates. They take input and return transformed output.</p>
+    <h3>Co to są Strumienie?</h3>
+    <p>Strumienie transformują dane w szablonach. Przyjmują wejście i zwracają przekształcone dane.</p>
     <ul>
-      <li><strong>Built-in Pipes</strong> - DatePipe, CurrencyPipe, JsonPipe, etc.</li>
-      <li><strong>Custom Pipes</strong> - Create your own transformations</li>
-      <li><strong>Pure vs Impure</strong> - Pure pipes are more efficient</li>
+      <li><strong>Wbudowane Strumienie</strong> - DatePipe, CurrencyPipe, JsonPipe, etc.</li>
+      <li><strong>Strumienie Customowe</strong> - Twórz własne transformacje</li>
+      <li><strong>Czyste vs Nieczyste</strong> - Czyste strumienie są bardziej wydajne</li>
     </ul>
   </div>
 
   <div class="demo-box">
-    <h3>Date Pipe</h3>
-    <p>Current Date: <strong>{{ currentDate() | date }}</strong></p>
-    <p>Full Date: <strong>{{ currentDate() | date:'full' }}</strong></p>
-    <p>Short Date: <strong>{{ currentDate() | date:'short' }}</strong></p>
-    <p>Custom Format: <strong>{{ currentDate() | date:'MMM dd, yyyy' }}</strong></p>
-    <button (click)="updateDate()">Update Date</button>
+    <h3>Strumień Daty</h3>
+    <p>Aktualna data: <strong>{{ currentDate() | date }}</strong></p>
+    <p>Pełna data: <strong>{{ currentDate() | date:'full' }}</strong></p>
+    <p>Krótka data: <strong>{{ currentDate() | date:'short' }}</strong></p>
+    <p>Format niestandardowy: <strong>{{ currentDate() | date:'MMM dd, yyyy' }}</strong></p>
+    <button (click)="updateDate()">Aktualizuj datę</button>
   </div>
 
   <div class="demo-box">
-    <h3>Currency Pipe</h3>
-    <p>Price: <strong>{{ price() | currency }}</strong></p>
+    <h3>Strumień Walutowy</h3>
+    <p>Cena: <strong>{{ price() | currency }}</strong></p>
     <p>USD: <strong>{{ price() | currency:'USD':'symbol':'1.2-2' }}</strong></p>
     <p>EUR: <strong>{{ price() | currency:'EUR':'symbol':'1.2-2' }}</strong></p>
-    <button (click)="updatePrice()">Update Price</button>
+    <button (click)="updatePrice()">Aktualizuj cenę</button>
   </div>
 
   <div class="demo-box">
-    <h3>Uppercase & Lowercase</h3>
-    <p>Original: <strong>{{ message() }}</strong></p>
-    <p>Uppercase: <strong>{{ message() | uppercase }}</strong></p>
-    <p>Lowercase: <strong>{{ message() | lowercase }}</strong></p>
+    <h3>Strumień Wielkich i Małych Liter</h3>
+    <p>Oryginalny: <strong>{{ message() }}</strong></p>
+    <p>Wielkie litery: <strong>{{ message() | uppercase }}</strong></p>
+    <p>Małe litery: <strong>{{ message() | lowercase }}</strong></p>
   </div>
 
   <div class="demo-box">
-    <h3>Percent Pipe</h3>
-    <p>Percentage: <strong>{{ percentage() | percent }}</strong></p>
-    <p>2 decimals: <strong>{{ percentage() | percent:'1.2-2' }}</strong></p>
+    <h3>Strumień Procentowy</h3>
+    <p>Procent: <strong>{{ percentage() | percent }}</strong></p>
+    <p>2 cyfry po przecinku: <strong>{{ percentage() | percent:'1.2-2' }}</strong></p>
   </div>
 
   <div class="demo-box">
-    <h3>Json Pipe</h3>
+    <h3>Strumień JSON</h3>
     <pre>{{ jsonData() | json }}</pre>
   </div>
 
   <div class="demo-box">
-    <h3>Custom Pipe - Reverse</h3>
-    <p>Original: <strong>{{ text() }}</strong></p>
-    <p>Reversed: <strong>{{ text() | reverse }}</strong></p>
+    <h3>Strumień Odwrócony</h3>
+    <p>Oryginalny: <strong>{{ text() }}</strong></p>
+    <p>Odwrócony: <strong>{{ text() | reverse }}</strong></p>
   </div>
 
   <div class="code-example">
-    <h3>Code Example</h3>
-    <pre><code>// Built-in Pipes
+    <h3>Przykład kodu</h3>
+    <pre ngNonBindable><code>// Wbudowane Strumienie
 &#123;&#123; currentDate() | date:'full' &#125;&#125;
 &#123;&#123; price() | currency:'USD' &#125;&#125;
 &#123;&#123; text() | uppercase &#125;&#125;
 &#123;&#123; jsonData() | json &#125;&#125;
 
-// Custom Pipe
+// Customowe Strumienie
 @Pipe(&#123; name: 'reverse', standalone: true &#125;)
 export class ReversePipe implements PipeTransform &#123;
   transform(value: string): string &#123;

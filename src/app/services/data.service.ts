@@ -12,9 +12,9 @@ export interface User {
 export class DataService {
   // Using signals for reactive state
   private usersSignal = signal<User[]>([
-    { id: 1, name: 'John Doe', email: 'john@example.com' },
-    { id: 2, name: 'Jane Smith', email: 'jane@example.com' },
-    { id: 3, name: 'Bob Johnson', email: 'bob@example.com' }
+    { id: 1, name: 'Jan Kowalski', email: 'jan.kowalski@example.com' },
+    { id: 2, name: 'Anna Nowak', email: 'anna.nowak@example.com' },
+    { id: 3, name: 'Piotr Wiśniewski', email: 'piotr.wisniewski@example.com' }
   ]);
 
   // Expose readonly signal
@@ -40,7 +40,7 @@ export class DataService {
   }
 
   getMessage(): string {
-    return 'Hello from DataService!';
+    return 'Witaj od serwisu DataService!';
   }
 }
 

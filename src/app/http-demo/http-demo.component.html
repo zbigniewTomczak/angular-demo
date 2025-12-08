@@ -1,26 +1,26 @@
 <div class="demo-section">
-  <h2>HTTP Client Demo</h2>
+  <h2>Demo Klienta HTTP</h2>
   
   <div class="explanation">
-    <h3>What is HTTP Client?</h3>
-    <p>Angular's HttpClient provides a way to communicate with backend services via HTTP. It supports:</p>
+    <h3>Co to jest HttpClient?</h3>
+    <p>HttpClient to sposób na komunikację z backendem przez HTTP. Obsługuje:</p>
     <ul>
-      <li><strong>GET</strong> - Fetch data from server</li>
-      <li><strong>POST</strong> - Send data to server</li>
-      <li><strong>PUT/PATCH</strong> - Update data</li>
-      <li><strong>DELETE</strong> - Remove data</li>
-      <li><strong>Interceptors</strong> - Modify requests/responses globally</li>
+      <li><strong>GET</strong> - Pobieranie danych z serwera</li>
+      <li><strong>POST</strong> - Wysyłanie danych do serwera</li>
+      <li><strong>PUT/PATCH</strong> - Aktualizacja danych</li>
+      <li><strong>DELETE</strong> - Usuwanie danych</li>
+      <li><strong>Interceptors</strong> - Modyfikacja żądań/odpowiedzi globalnie</li>
     </ul>
   </div>
 
   <div class="demo-box">
-    <h3>API Operations</h3>
+    <h3>Operacje API</h3>
     <div class="button-group">
       <button (click)="fetchPosts()" [disabled]="loading()">
-        {{ loading() ? 'Loading...' : 'Fetch Posts' }}
+        {{ loading() ? 'Ładowanie...' : 'Pobieranie postów' }}
       </button>
       <button (click)="createPost()" [disabled]="loading()">
-        Create Post
+        Utwórz post
       </button>
     </div>
     
@@ -29,17 +29,17 @@
     }
     
     @if (loading()) {
-      <div class="loading">Loading...</div>
+      <div class="loading">Ładowanie...</div>
     }
     
     @if (posts().length > 0) {
       <div class="posts-list">
-        <h4>Posts:</h4>
+        <h4>Posty:</h4>
         @for (post of posts(); track post.id) {
           <div class="post-item">
             <h5>{{ post.title }}</h5>
             <p>{{ post.body }}</p>
-            <small>Post ID: {{ post.id }} | User ID: {{ post.userId }}</small>
+            <small>ID posta: {{ post.id }} | ID użytkownika: {{ post.userId }}</small>
           </div>
         }
       </div>
@@ -47,7 +47,7 @@
   </div>
 
   <div class="code-example">
-    <h3>Code Example</h3>
+    <h3>Przykład kodu</h3>
     <pre><code>import &#123; HttpClient &#125; from '@angular/common/http';
 
 export class MyComponent &#123;

@@ -12,43 +12,43 @@ import { RouterLink } from '@angular/router';
 export class HomeComponent {
   features = [
     {
-      title: 'Components',
-      description: 'Learn about @Input, @Output, component communication, and standalone components',
+      title: 'Komponenty',
+      description: 'Poznaj @Input, @Output, Komponenty i komunikacja między komponentami',
       route: '/components'
     },
     {
-      title: 'Services & Dependency Injection',
-      description: 'Understand how to create and inject services, share data between components',
+      title: 'Serwisy i Wstrzykiwanie Zależności',
+      description: 'Zrozum jak tworzyć i wstrzykiwać serwisy, udostępniać dane między komponentami',
       route: '/services'
     },
     {
-      title: 'Routing',
-      description: 'Master Angular routing, route parameters, guards, and lazy loading',
+      title: 'Nawigacja',
+      description: 'Opanuj routing Angulara, parametry tras, strażników i leniwe ładowanie',
       route: '/routing'
     },
     {
-      title: 'Forms',
-      description: 'Template-driven and reactive forms, validation, and form controls',
+      title: 'Formularze',
+      description: 'Formularze oparte na szablonach i reaktywne, walidacja i kontrolki formularzy',
       route: '/forms'
     },
     {
-      title: 'HTTP Client',
-      description: 'Make API calls, handle responses, and manage HTTP interceptors',
+      title: 'Klient HTTP',
+      description: 'Wykonywanie wywołań API, obsługa odpowiedzi i zarządzanie interceptami HTTP',
       route: '/http'
     },
     {
-      title: 'Directives',
-      description: 'Built-in directives (*ngIf, *ngFor) and custom directive creation',
+      title: 'Dyrektywy',
+      description: 'Wbudowane dyrektywy (*ngIf, *ngFor) i tworzenie własnych dyrektyw',
       route: '/directives'
     },
     {
-      title: 'Pipes',
-      description: 'Transform data with built-in pipes and create custom pipes',
+      title: 'Strumienie',
+      description: 'Transformuj dane za pomocą wbudowanych strumieni i twórz własne strumienie',
       route: '/pipes'
     },
     {
-      title: 'Lifecycle Hooks',
-      description: 'Understand component lifecycle: ngOnInit, ngOnDestroy, and more',
+      title: 'Uchwyty cyklu życia',
+      description: 'Zrozum cykl życia komponentu: ngOnInit, ngOnDestroy i więcej',
       route: '/lifecycle'
     }
   ];

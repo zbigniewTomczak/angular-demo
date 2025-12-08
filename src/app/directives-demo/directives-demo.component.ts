@@ -11,7 +11,7 @@ import { HighlightDirective } from './highlight.directive';
 })
 export class DirectivesDemoComponent {
   showContent = signal(true);
-  items = signal(['Apple', 'Banana', 'Cherry', 'Date']);
+  items = signal(['Jabłko', 'Banan', 'Wiśnia', 'Data']);
   currentClass = signal('primary');
   
   toggleContent() {
@@ -19,7 +19,7 @@ export class DirectivesDemoComponent {
   }
   
   addItem() {
-    const fruits = ['Elderberry', 'Fig', 'Grape', 'Honeydew'];
+    const fruits = ['Jagoda', 'Figa', 'Winogrono', 'Melon'];
     const randomFruit = fruits[Math.floor(Math.random() * fruits.length)];
     this.items.update(items => [...items, randomFruit]);
   }

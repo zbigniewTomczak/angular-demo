@@ -11,7 +11,7 @@ import { ChildComponent } from './child/child.component';
 })
 export class ComponentsDemoComponent {
   // Using signals for reactive state
-  parentMessage = signal('Hello from Parent Component!');
+  parentMessage = signal('Witaj od komponentu rodzica!');
   counter = signal(0);
   receivedMessage = signal('');
 
@@ -20,7 +20,7 @@ export class ComponentsDemoComponent {
   selectedItem = '';
 
   updateMessage() {
-    this.parentMessage.set(`Updated at ${new Date().toLocaleTimeString()}`);
+    this.parentMessage.set(`Zaktualizowano o ${new Date().toLocaleTimeString()}`);
   }
 
   incrementCounter() {

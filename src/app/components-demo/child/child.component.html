@@ -1,12 +1,12 @@
 <div class="child-component">
-  <h4>Child Component</h4>
-  <p>Received from parent: <strong>{{ message }}</strong></p>
-  <p>Counter value: <strong>{{ counter }}</strong></p>
+  <h4>Komponent dziecko</h4>
+  <p>Wiadomość od rodzica: <strong>{{ message }}</strong></p>
+  <p>Wartość licznika: <strong>{{ counter }}</strong></p>
   
-  <button (click)="sendMessage()">Send Message to Parent</button>
+  <button (click)="sendMessage()">Wyślij wiadomość do rodzica</button>
   
   <div class="items-list">
-    <p>Select an item:</p>
+    <p>Wybierz element:</p>
     @for (item of items; track item) {
       <button (click)="selectItem(item)" class="item-btn">{{ item }}</button>
     }

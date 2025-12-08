@@ -1,20 +1,20 @@
 <div class="demo-section">
-  <h2>Components Demo</h2>
+  <h2>Demo komponentów</h2>
   
   <div class="explanation">
-    <h3>What are Components?</h3>
-    <p>Components are the building blocks of Angular applications. They consist of:</p>
+    <h3>Co to są komponenty?</h3>
+    <p>Komponenty to podstawowe budulce aplikacji Angular. Składają się z:</p>
     <ul>
-      <li><strong>TypeScript Class</strong> - Contains component logic and data</li>
-      <li><strong>HTML Template</strong> - Defines the component's view</li>
-      <li><strong>CSS/SCSS Styles</strong> - Component-specific styling</li>
+      <li><strong>Klasa TypeScript</strong> - Zawiera logikę i dane komponentu</li>
+      <li><strong>Szablon HTML</strong> - Definiuje widok komponentu</li>
+      <li><strong>Style CSS/SCSS</strong> - Stylowanie specyficzne dla komponentu</li>
     </ul>
   </div>
 
   <div class="demo-box">
-    <h3>@Input - Passing Data to Child</h3>
-    <p>Parent message: <code>{{ parentMessage() }}</code></p>
-    <button (click)="updateMessage()">Update Message</button>
+    <h3>@Input - Przekazywanie danych do dziecka</h3>
+    <p>Wiadomość od rodzica: <code>{{ parentMessage() }}</code></p>
+    <button (click)="updateMessage()">Aktualizuj wiadomość</button>
     
     <app-child 
       [message]="parentMessage()" 
@@ -25,45 +25,45 @@
   </div>
 
   <div class="demo-box">
-    <h3>@Output - Receiving Data from Child</h3>
+    <h3>@Output - Otrzymywanie danych od dziecka</h3>
     @if (receivedMessage()) {
-      <p class="success">Received from child: <strong>{{ receivedMessage() }}</strong></p>
+      <p class="success">Wiadomość od dziecka: <strong>{{ receivedMessage() }}</strong></p>
     } @else {
-      <p>No message received yet. Click the button in the child component above.</p>
+      <p>Brak wiadomości. Kliknij przycisk w komponencie dziecka powyżej.</p>
     }
     
     @if (selectedItem) {
-      <p class="success">Selected item: <strong>{{ selectedItem }}</strong></p>
+      <p class="success">Wybrany element: <strong>{{ selectedItem }}</strong></p>
     }
   </div>
 
   <div class="demo-box">
-    <h3>Component Communication</h3>
-    <p>Counter value: <strong>{{ counter() }}</strong></p>
-    <button (click)="incrementCounter()">Increment Counter</button>
-    <p class="note">The counter is passed to the child component via @Input</p>
+    <h3>Komunikacja między komponentami</h3>
+    <p>Wartość licznika: <strong>{{ counter() }}</strong></p>
+    <button (click)="incrementCounter()">Zwiększ licznik</button>
+    <p class="note">Licznik jest przekazywany do komponentu dziecka za pomocą @Input</p>
   </div>
 
   <div class="code-example">
-    <h3>Code Example</h3>
-    <pre><code>// Parent Component
+    <h3>Przykład kodu</h3>
+    <pre><code>// Komponent rodzica
 @Component(&#123;&#125;)
 export class ParentComponent &#123;
-  message = signal('Hello from Parent');
+  message = signal('Witaj od rodzica');
   
   onChildMessage(msg: string) &#123;
     console.log(msg);
   &#125;
 &#125;
 
-// Child Component
+// Komponent dziecka
 @Component(&#123;&#125;)
 export class ChildComponent &#123;
   @Input() message: string = '';
   @Output() messageEvent = new EventEmitter&lt;string&gt;();
   
   sendMessage() &#123;
-    this.messageEvent.emit('Hello from Child!');
+    this.messageEvent.emit('Witaj od dziecka!');
   &#125;
 &#125;</code></pre>
   </div>

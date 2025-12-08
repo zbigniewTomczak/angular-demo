@@ -11,10 +11,10 @@ import { DataService, User } from '../services/data.service';
   styleUrl: './services-demo.component.scss'
 })
 export class ServicesDemoComponent {
-  // Modern way: using inject() function
+  // Nowy sposób: użycie funkcji inject()
   dataService = inject(DataService);
 
-  // Expose signals from service
+  // Ujawnianie sygnałów z serwisu
   users = this.dataService.users;
   count = this.dataService.count;
 

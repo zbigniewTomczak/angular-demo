@@ -34,7 +34,7 @@ export class HttpDemoComponent {
           this.loading.set(false);
         },
         error: (err) => {
-          this.error.set('Failed to fetch posts: ' + err.message);
+          this.error.set('Nie udało się pobrać postów: ' + err.message);
           this.loading.set(false);
         }
       });
@@ -45,8 +45,8 @@ export class HttpDemoComponent {
     this.error.set(null);
     
     const newPost = {
-      title: 'New Post',
-      body: 'This is a new post created via HTTP POST',
+      title: 'Nowy post',
+      body: 'To jest nowy post utworzony przez HTTP POST',
       userId: 1
     };
     
@@ -55,10 +55,10 @@ export class HttpDemoComponent {
         next: (data) => {
           this.posts.update(posts => [data, ...posts]);
           this.loading.set(false);
-          alert('Post created successfully!');
+          alert('Post utworzony pomyślnie!');
         },
         error: (err) => {
-          this.error.set('Failed to create post: ' + err.message);
+          this.error.set('Nie udało się utworzyć posta: ' + err.message);
           this.loading.set(false);
         }
       });

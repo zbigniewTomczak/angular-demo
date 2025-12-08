@@ -14,11 +14,11 @@ export class LifecycleDemoComponent implements OnInit, OnDestroy, AfterViewInit,
   private intervalId: any;
 
   constructor(private cdr: ChangeDetectorRef) {
-    this.addLog('Constructor called');
+    this.addLog('Konstruktor wywołany');
   }
 
   ngOnInit() {
-    this.addLog('ngOnInit - Component initialized');
+    this.addLog('ngOnInit - Komponent zainicjalizowany');
     // Start an interval to demonstrate lifecycle
     this.intervalId = setInterval(() => {
       this.counter.update(v => v + 1);
@@ -26,18 +26,18 @@ export class LifecycleDemoComponent implements OnInit, OnDestroy, AfterViewInit,
   }
 
   ngAfterViewInit() {
-    this.addLog('ngAfterViewInit - View initialized');
+    this.addLog('ngAfterViewInit - Widok zainicjalizowany');
   }
 
   ngAfterViewChecked() {
-    // This runs frequently, so we'll limit logging
+    // To uruchamia się często, więc ograniczymy logowanie
     if (this.counter() % 5 === 0) {
-      this.addLog(`ngAfterViewChecked - View checked (counter: ${this.counter()})`);
+      this.addLog(`ngAfterViewChecked - Widok sprawdzony (licznik: ${this.counter()})`);
     }
   }
 
   ngOnDestroy() {
-    this.addLog('ngOnDestroy - Component destroyed');
+      this.addLog('ngOnDestroy - Komponent zniszczony');
     if (this.intervalId) {
       clearInterval(this.intervalId);
     }

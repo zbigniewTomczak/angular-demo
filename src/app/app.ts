@@ -9,17 +9,17 @@ import { CommonModule } from '@angular/common';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('Angular Learning Demo');
+  protected readonly title = signal('Angular Po Polsku');
   
   navItems = [
-    { path: '/', label: 'Home' },
-    { path: '/components', label: 'Components' },
-    { path: '/services', label: 'Services' },
-    { path: '/routing', label: 'Routing' },
-    { path: '/forms', label: 'Forms' },
-    { path: '/http', label: 'HTTP Client' },
-    { path: '/directives', label: 'Directives' },
-    { path: '/pipes', label: 'Pipes' },
-    { path: '/lifecycle', label: 'Lifecycle Hooks' }
+    { path: '/', label: 'Dom' },
+    { path: '/components', label: 'Komponenty' },
+    { path: '/services', label: 'Serwisy' },
+    { path: '/routing', label: 'Nawigacja' },
+    { path: '/forms', label: 'Formularze' },
+    { path: '/http', label: 'Klient HTTP' },
+    { path: '/directives', label: 'Dyrektywy' },
+    { path: '/pipes', label: 'Strumienie' },
+    { path: '/lifecycle', label: 'Uchwyty cyklu życia' }
   ];
 }

@@ -1,27 +1,27 @@
 <div class="demo-section">
-  <h2>Lifecycle Hooks Demo</h2>
+  <h2>Uchwyty cyklu życia</h2>
   
   <div class="explanation">
-    <h3>Component Lifecycle</h3>
-    <p>Angular components go through a lifecycle managed by Angular. Key hooks:</p>
+    <h3>Cykl życia komponentu</h3>
+    <p>Komponenty przechodzą cykl życia zarządzany przez Angular. Najważniejsze uchwyty to:</p>
     <ul>
-      <li><strong>ngOnInit</strong> - Called once after first ngOnChanges</li>
-      <li><strong>ngOnDestroy</strong> - Called before component is destroyed</li>
-      <li><strong>ngAfterViewInit</strong> - Called after view is initialized</li>
-      <li><strong>ngAfterViewChecked</strong> - Called after every check of component's view</li>
-      <li><strong>ngOnChanges</strong> - Called when input properties change</li>
-      <li><strong>ngDoCheck</strong> - Custom change detection</li>
+      <li><strong>ngOnInit</strong> - Wywoływane po pierwszym ngOnChanges</li>
+      <li><strong>ngOnDestroy</strong> - Wywoływane przed zniszczeniem komponentu</li>
+      <li><strong>ngAfterViewInit</strong> - Wywoływane po zainicjalizowaniu widoku</li>
+      <li><strong>ngAfterViewChecked</strong> - Wywoływane po każdej kontroli widoku komponentu</li>
+      <li><strong>ngOnChanges</strong> - Wywoływane przy zmianie właściwości wejściowych</li>
+      <li><strong>ngDoCheck</strong> - Własna detekcja zmian</li>
     </ul>
   </div>
 
   <div class="demo-box">
-    <h3>Lifecycle Events</h3>
-    <p>Counter: <strong>{{ counter() }}</strong></p>
-    <p>Watch the console and logs below to see lifecycle hooks in action!</p>
-    <button (click)="clearLogs()">Clear Logs</button>
+    <h3>Zdarzenia cyklu życia</h3>
+    <p>Licznik: <strong>{{ counter() }}</strong></p>
+    <p>Obserwuj konsolę i logi poniżej, aby zobaczyć uchwyty cyklu życia w działaniu!</p>
+    <button (click)="clearLogs()">Wyczyść logi</button>
     
     <div class="logs-container">
-      <h4>Lifecycle Logs:</h4>
+      <h4>Logi cyklu życia:</h4>
       <div class="logs">
         @for (log of logs(); track $index) {
           <div class="log-item">{{ log }}</div>
@@ -31,23 +31,23 @@
   </div>
 
   <div class="code-example">
-    <h3>Code Example</h3>
+    <h3>Przykład kodu</h3>
     <pre><code>export class MyComponent implements OnInit, OnDestroy &#123;
   ngOnInit() &#123;
-    // Initialize component
-    // Fetch data
-    // Subscribe to observables
+    // Inicjalizacja komponentu
+    // Pobieranie danych
+    // Subskrybcja do obserwabli
   &#125;
   
   ngOnDestroy() &#123;
-    // Cleanup
-    // Unsubscribe from observables
-    // Clear timers/intervals
+    // Czyszczenie
+    // Odsubskrybcja od obserwabli
+    // Czyszczenie timera/interwału
   &#125;
   
   ngAfterViewInit() &#123;
-    // Access view children
-    // Initialize third-party libraries
+    // Dostęp do dzieci widoku
+    // Inicjalizacja bibliotek zewnętrznych
   &#125;
 &#125;</code></pre>
   </div>

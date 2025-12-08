@@ -15,7 +15,7 @@ export class PipesDemoComponent {
   message = signal('Hello Angular Pipes');
   percentage = signal(0.456);
   jsonData = signal({ name: 'John', age: 30, city: 'New York' });
-  text = signal('This text will be reversed');
+  text = signal('Ten tekst zostanie odwrócony');
   
   updateDate() {
     this.currentDate.set(new Date());

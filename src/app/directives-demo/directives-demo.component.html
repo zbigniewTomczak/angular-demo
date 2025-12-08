@@ -1,76 +1,76 @@
 <div class="demo-section">
-  <h2>Directives Demo</h2>
+  <h2>Dyrektywy</h2>
   
   <div class="explanation">
-    <h3>What are Directives?</h3>
-    <p>Directives are classes that add behavior to elements. Angular has three types:</p>
+    <h3>Co to są dyrektywy?</h3>
+    <p>Dyrektywy to klasy, które dodają zachowanie do elementów. Angular ma trzy rodzaje dyrektyw:</p>
     <ul>
-      <li><strong>Components</strong> - Directives with templates</li>
-      <li><strong>Structural Directives</strong> - Change DOM structure (*ngIf, *ngFor)</li>
-      <li><strong>Attribute Directives</strong> - Change appearance/behavior</li>
+      <li><strong>Komponenty</strong> - Dyrektywy z szablonami</li>
+      <li><strong>Dyrektywy strukturalne</strong> - Zmiana DOM (*ngIf, *ngFor)</li>
+      <li><strong>Dyrektywy atrybutowe</strong> - Zmiana wyglądu/zachowania</li>
     </ul>
   </div>
 
   <div class="demo-box">
-    <h3>*ngIf - Conditional Rendering</h3>
+    <h3>*ngIf - Warunkowe wyświetlanie</h3>
     <button (click)="toggleContent()">
-      {{ showContent() ? 'Hide' : 'Show' }} Content
+      {{ showContent() ? 'Hide' : 'Show' }} Wyświetlanie treści
     </button>
     @if (showContent()) {
-      <p class="success">This content is shown conditionally!</p>
+      <p class="success">Ta treść jest wyświetlana warunkowo!</p>
     } @else {
-      <p class="info">Content is hidden.</p>
+      <p class="info">Treść jest ukryta.</p>
     }
   </div>
 
   <div class="demo-box">
-    <h3>&#64;for - List Rendering</h3>
-    <button (click)="addItem()">Add Item</button>
+    <h3>&#64;for - Wyświetlanie listy</h3>
+    <button (click)="addItem()">Dodaj element</button>
     <ul class="items-list">
       @for (item of items(); track item; let i = $index) {
         <li>
           {{ i + 1 }}. {{ item }}
-          <button (click)="removeItem(i)" class="small-btn">Remove</button>
+          <button (click)="removeItem(i)" class="small-btn">Usuń</button>
         </li>
       } @empty {
-        <li>No items in the list</li>
+        <li>Brak elementów w liście</li>
       }
     </ul>
   </div>
 
   <div class="demo-box">
-    <h3>[ngClass] - Dynamic Classes</h3>
-    <button (click)="changeClass()">Change Class</button>
+    <h3>[ngClass] - Dynamiczne klasy CSS</h3>
+    <button (click)="changeClass()">Zmień klasę</button>
     <p [ngClass]="currentClass()">
-      This paragraph has dynamic class: <strong>{{ currentClass() }}</strong>
+      Ten paragraf ma dynamiczną klasę CSS: <strong>{{ currentClass() }}</strong>
     </p>
   </div>
 
   <div class="demo-box">
-    <h3>Custom Directive - Highlight</h3>
-    <p appHighlight>This text has a custom highlight directive!</p>
-    <p appHighlight highlightColor="yellow">This has a yellow highlight!</p>
-    <p appHighlight highlightColor="lightblue">This has a light blue highlight!</p>
+    <h3>Dyrektywa niestandardowa - Podświetlenie</h3>
+    <p appHighlight>Ten tekst ma niestandardową dyrektywę podświetlenia!</p>
+    <p appHighlight highlightColor="yellow">Ten tekst ma żółte podświetlenie!</p>
+    <p appHighlight highlightColor="lightblue">Ten tekst ma jasnoniebieskie podświetlenie!</p>
   </div>
 
   <div class="code-example" ngNonBindable>
-    <h3>Code Example</h3>
-    <pre><code>// Structural Directives
-// Use &#64;if for conditional rendering
+    <h3>Przykład kodu</h3>
+    <pre><code>// Dyrektywy strukturalne
+// Użyj &#64;if dla warunkowego wyświetlania
 &#64;if (condition) &#123;
-  &lt;p&gt;Shown when true&lt;/p&gt;
+  &lt;p&gt;Wyświetlane gdy true&lt;/p&gt;
 &#125;
 
-// Use &#64;for for list rendering  
+// Użyj &#64;for dla wyświetlania listy  
 &#64;for (item of items; track item.id) &#123;
   &lt;div&gt;&#123;&#123; item.name &#125;&#125;&lt;/div&gt;
 &#125;
 
-// Attribute Directives
-&lt;p [ngClass]="'active'"&gt;Dynamic class&lt;/p&gt;
-&lt;p [ngStyle]="&#123;color: 'red'&#125;"&gt;Dynamic style&lt;/p&gt;
+// Dyrektywy atrybutowe
+&lt;p [ngClass]="'active'"&gt;Dynamiczna klasa CSS&lt;/p&gt;
+&lt;p [ngStyle]="&#123;color: 'red'&#125;"&gt;Dynamiczny styl&lt;/p&gt;
 
-// Custom Directive
+// Dyrektywa niestandardowa
 &#64;Directive(&#123; selector: '[appHighlight]' &#125;)
 export class HighlightDirective &#123;
   &#64;Input() highlightColor = 'yellow';

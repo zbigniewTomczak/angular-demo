@@ -1,9 +1,9 @@
 <div class="demo-section">
-  <h2>Routing Demo</h2>
+  <h2>Demo nawigacji</h2>
   
   <div class="explanation">
-    <h3>What is Angular Routing?</h3>
-    <p>Angular Router enables navigation between views based on URL changes. It supports:</p>
+    <h3>Co to jest nawigacja w Angularze?</h3>
+    <p>Angular Router umożliwia nawigację między widokami na podstawie zmian URL. Obsługuje on:</p>
     <ul>
       <li><strong>Route Configuration</strong> - Define routes and their components</li>
       <li><strong>Route Parameters</strong> - Pass data via URL parameters</li>
@@ -14,28 +14,28 @@
   </div>
 
   <div class="demo-box">
-    <h3>Navigation Methods</h3>
+    <h3>Metody nawigacji</h3>
     <div class="button-group">
-      <button (click)="navigateToHome()">Navigate to Home</button>
-      <button (click)="navigateWithParams()">Navigate with Params</button>
-      <button (click)="navigateWithQueryParams()">Navigate with Query Params</button>
+      <button (click)="navigateToHome()">Przejdź do strony głównej</button>
+      <button (click)="navigateWithParams()">Nawiguj z parametrami</button>
+      <button (click)="navigateWithQueryParams()">Nawiguj z parametrami rządania</button>
     </div>
   </div>
 
   <div class="demo-box">
-    <h3>RouterLink Directive</h3>
-    <p>Use <code>routerLink</code> directive for declarative navigation:</p>
+    <h3>Dyrektywa RouterLink</h3>
+    <p>Użyj dyrektywy <code>routerLink</code> do deklaratywnej nawigacji:</p>
     <div class="nav-links">
-      <a routerLink="/" routerLinkActive="active">Home</a>
-      <a routerLink="/components" routerLinkActive="active">Components</a>
-      <a routerLink="/services" routerLinkActive="active">Services</a>
-      <a routerLink="/forms" routerLinkActive="active">Forms</a>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Strona główna</a>
+      <a routerLink="/components" routerLinkActive="active">Komponenty</a>
+      <a routerLink="/services" routerLinkActive="active">Serwisy</a>
+      <a routerLink="/routing" routerLinkActive="active">Nawigacja</a>
     </div>
-    <p class="note">routerLinkActive adds 'active' class to the active link</p>
+    <p class="note">Atrybut <code>routerLinkActive="active"</code> dodaje klasę CSS 'active' do aktywnego linku</p>
   </div>
 
   <div class="code-example">
-    <h3>Code Example</h3>
+    <h3>Przykład kodu</h3>
     <pre><code>// Route Configuration
 export const routes: Routes = [
   &#123; path: '', component: HomeComponent &#125;,
